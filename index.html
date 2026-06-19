@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Voicez AI</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #0f0f1a;
+            --bg-card: #13132b;
+            --accent: #6c5ce7;
+            --accent-glow: #8b7cf0;
+            --accent-secondary: #00d4aa;
+            --zeerk-color: #0d6efd;
+            --zeerk-glow: rgba(13, 110, 253, 0.4);
+            --text-primary: #e8e8f0;
+            --text-secondary: #b0b0c0;
+            --text-muted: #7a7a90;
+            --border-subtle: #1e1e38;
+            --border-glow: rgba(108, 92, 231, 0.4);
+            --success: #00d4aa;
+            --gradient-1: linear-gradient(135deg, #6c5ce7 0%, #8b7cf0 30%, #00d4aa 100%);
+            --gradient-2: linear-gradient(180deg, rgba(108, 92, 231, 0.08) 0%, rgba(0, 212, 170, 0.04) 100%);
+            --gradient-card: linear-gradient(160deg, rgba(19, 19, 43, 0.95) 0%, rgba(15, 15, 26, 0.9) 100%);
+            --shadow-glow: 0 0 60px rgba(108, 92, 231, 0.25), 0 0 120px rgba(108, 92, 231, 0.08);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            background-image:
+                linear-gradient(rgba(108, 92, 231, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(108, 92, 231, 0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 30%, transparent 70%);
+            animation: gridShift 20s linear infinite;
+        }
+
+        @keyframes gridShift {
+            0%, 100% { background-position: 0 0; }
+            50% { background-position: 30px 30px; }
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+            animation: floatOrb 12s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 420px; height: 420px;
+            background: rgba(108, 92, 231, 0.25);
+            top: -15%; right: -10%;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 350px; height: 350px;
+            background: rgba(0, 212, 170, 0.2);
+            bottom: -12%; left: -8%;
+            animation-delay: -5s; animation-duration: 15s;
+        }
+        .orb-3 {
+            width: 280px; height: 280px;
+            background: rgba(139, 124, 240, 0.18);
+            top: 40%; left: 55%;
+            animation-delay: -8s; animation-duration: 18s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(40px, -50px) scale(1.08); }
+            50% { transform: translate(-20px, -30px) scale(0.95); }
+            75% { transform: translate(-35px, 40px) scale(1.05); }
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 3px; height: 3px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            opacity: 0;
+            animation: particleFloat 8s ease-in-out infinite;
+        }
+        .particle:nth-child(1) { left: 15%; top: 20%; animation-delay: 0s; background: var(--accent-secondary); }
+        .particle:nth-child(2) { left: 78%; top: 25%; animation-delay: -3s; }
+        .particle:nth-child(3) { left: 25%; top: 70%; animation-delay: -5s; width: 2px; height: 2px; }
+        .particle:nth-child(4) { left: 70%; top: 65%; animation-delay: -7s; background: var(--accent-secondary); width: 4px; height: 4px; }
+        .particle:nth-child(5) { left: 50%; top: 12%; animation-delay: -2s; width: 2.5px; height: 2.5px; }
+        .particle:nth-child(6) { left: 10%; top: 45%; animation-delay: -6s; background: var(--accent-secondary); }
+
+        @keyframes particleFloat {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+            20% { opacity: 0.8; }
+            40% { opacity: 0.3; transform: translateY(-60px) scale(1.6); }
+            60% { opacity: 0.7; transform: translateY(-30px) scale(1.2); }
+            80% { opacity: 0.2; transform: translateY(-80px) scale(0.8); }
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 700px;
+            margin: 20px;
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .thankyou-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 50px 44px 44px;
+            box-shadow: var(--shadow-card), var(--shadow-glow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .thankyou-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 60%; height: 2px;
+            background: var(--gradient-1);
+            border-radius: 0 0 50% 50%;
+            opacity: 0.8;
+        }
+        .thankyou-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-2);
+            pointer-events: none;
+            border-radius: var(--radius-lg);
+        }
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 88px; height: 88px;
+            border-radius: 50%;
+            background: rgba(108, 92, 231, 0.12);
+            margin-bottom: 28px;
+            position: relative;
+            animation: pulseRing 2.5s ease-in-out infinite;
+        }
+        .icon-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid rgba(108, 92, 231, 0.3);
+            animation: pulseRingOuter 2.5s ease-in-out infinite;
+        }
+        .icon-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -18px;
+            border-radius: 50%;
+            border: 1px solid rgba(108, 92, 231, 0.15);
+            animation: pulseRingOuter 2.5s ease-in-out 0.6s infinite;
+        }
+
+        @keyframes pulseRing {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.4); }
+            50% { box-shadow: 0 0 0 22px rgba(108, 92, 231, 0); }
+        }
+        @keyframes pulseRingOuter {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0; transform: scale(1.12); }
+        }
+
+        .checkmark-icon {
+            width: 44px; height: 44px;
+            position: relative; z-index: 1;
+        }
+        .checkmark-icon .circle {
+            fill: none; stroke: var(--accent-secondary); stroke-width: 2.5;
+            stroke-linecap: round; stroke-dasharray: 166; stroke-dashoffset: 166;
+            animation: drawCircle 0.7s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+            animation-delay: 0.2s;
+        }
+        .checkmark-icon .check {
+            fill: none; stroke: var(--accent-secondary); stroke-width: 2.8;
+            stroke-linecap: round; stroke-linejoin: round;
+            stroke-dasharray: 48; stroke-dashoffset: 48;
+            animation: drawCheck 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+            animation-delay: 0.55s;
+        }
+
+        @keyframes drawCircle { to { stroke-dashoffset: 0; } }
+        @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+        .headline {
+            font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+            margin-bottom: 6px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .subheadline {
+            font-size: 1.05rem; color: var(--text-secondary);
+            font-weight: 400; margin-bottom: 32px; line-height: 1.5;
+        }
+
+        .info-box {
+            background: rgba(19, 19, 43, 0.7);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 22px 28px;
+            margin-bottom: 28px;
+            display: flex; align-items: center; gap: 16px;
+            text-align: left; transition: var(--transition);
+            position: relative; overflow: hidden;
+        }
+        .info-box:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 0 30px rgba(108, 92, 231, 0.1);
+        }
+        .info-box .info-icon {
+            flex-shrink: 0;
+            width: 46px; height: 46px;
+            border-radius: var(--radius-sm);
+            background: rgba(108, 92, 231, 0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
+        }
+        .info-box .info-text { flex: 1; }
+        .info-box .info-label {
+            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--text-muted); font-weight: 600; margin-bottom: 4px;
+        }
+        .info-box .info-value {
+            font-size: 1.15rem; font-weight: 700;
+            color: var(--text-primary); letter-spacing: -0.01em;
+        }
+        .info-box .info-value .highlight {
+            color: var(--accent-secondary); font-weight: 800;
+        }
+
+        .divider {
+            width: 50px; height: 3px;
+            background: var(--gradient-1);
+            border-radius: 99px;
+            margin: 0 auto 24px; opacity: 0.7;
+        }
+
+        .secondary-message {
+            font-size: 0.9rem; color: var(--text-muted);
+            margin-bottom: 20px; line-height: 1.6;
+        }
+
+        /* Zeerk Multi‑Service Section */
+        .zeerk-section {
+            margin-top: 30px; margin-bottom: 28px;
+            text-align: left;
+        }
+        .zeerk-section .section-title {
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;
+            color: var(--text-muted); font-weight: 600;
+            margin-bottom: 4px; text-align: center;
+        }
+        .zeerk-section .section-subtitle {
+            font-size: 0.78rem; color: var(--text-muted);
+            margin-bottom: 18px; text-align: center; opacity: 0.8;
+        }
+        .zeerk-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+        }
+        .zeerk-card-link {
+            text-decoration: none; color: inherit;
+            display: block; border-radius: var(--radius-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .zeerk-card-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.15);
+        }
+        .zeerk-card {
+            background: rgba(19, 19, 43, 0.55);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 18px 14px 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            cursor: pointer;
+            height: 100%;
+        }
+        .zeerk-card-link:hover .zeerk-card {
+            border-color: var(--zeerk-glow);
+            background: rgba(19, 19, 43, 0.75);
+        }
+        .zeerk-card .card-icon { font-size: 1.8rem; margin-bottom: 10px; }
+        .zeerk-card .card-title {
+            font-size: 0.9rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 6px;
+        }
+        .zeerk-card .card-desc {
+            font-size: 0.72rem; color: var(--text-muted);
+            line-height: 1.4; margin-bottom: 12px;
+        }
+        .zeerk-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 5px; font-size: 0.68rem; font-weight: 600;
+            color: #ffffff; background: var(--zeerk-color);
+            padding: 4px 10px; border-radius: 99px; letter-spacing: 0.03em;
+            box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+            transition: 0.2s;
+        }
+        .zeerk-badge::before {
+            content: ""; display: inline-block;
+            width: 6px; height: 6px; border-radius: 50%;
+            background: white; opacity: 0.9;
+        }
+        .zeerk-card-link:hover .zeerk-badge {
+            box-shadow: 0 4px 14px rgba(13, 110, 253, 0.5);
+        }
+
+        .brand-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.85rem; font-weight: 600;
+            color: var(--text-muted); letter-spacing: 0.04em;
+            padding: 8px 16px; border-radius: 99px;
+            background: rgba(108, 92, 231, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            transition: var(--transition); margin-top: 4px;
+        }
+        .brand-tag .brand-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--accent-secondary);
+            box-shadow: 0 0 10px var(--accent-secondary);
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 6px var(--accent-secondary); }
+            50% { box-shadow: 0 0 18px var(--accent-secondary), 0 0 30px rgba(0, 212, 170, 0.5); }
+        }
+
+        .footer-note {
+            margin-top: 18px; font-size: 0.78rem;
+            color: var(--text-muted); opacity: 0.8; letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 600px) {
+            .thankyou-card {
+                padding: 32px 20px 28px;
+                border-radius: var(--radius-md);
+            }
+            .headline { font-size: 1.55rem; }
+            .subheadline { font-size: 0.9rem; margin-bottom: 24px; }
+            .info-box {
+                padding: 16px 18px; gap: 12px;
+                flex-direction: column; text-align: center;
+                margin-bottom: 22px;
+            }
+            .info-box .info-text { text-align: center; }
+            .info-box .info-value { font-size: 1rem; }
+            .icon-wrapper { width: 68px; height: 68px; margin-bottom: 20px; }
+            .checkmark-icon { width: 34px; height: 34px; }
+
+            .zeerk-section { margin-top: 20px; margin-bottom: 20px; }
+            .zeerk-section .section-subtitle { margin-bottom: 12px; }
+            .zeerk-cards-grid { grid-template-columns: 1fr; gap: 10px; }
+            .zeerk-card { padding: 14px 12px 12px; }
+            .zeerk-card .card-icon { font-size: 1.4rem; margin-bottom: 6px; }
+            .zeerk-card .card-title { font-size: 0.8rem; margin-bottom: 4px; }
+            .zeerk-card .card-desc { font-size: 0.68rem; margin-bottom: 8px; }
+            .zeerk-badge { font-size: 0.62rem; padding: 3px 8px; }
+            .secondary-message { font-size: 0.82rem; margin-bottom: 16px; }
+            .brand-tag { font-size: 0.78rem; padding: 6px 12px; }
+            .footer-note { margin-top: 14px; font-size: 0.72rem; }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="main-container">
+        <div class="thankyou-card">
+            <div class="card-content">
+                <div class="icon-wrapper">
+                    <svg class="checkmark-icon" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                        <circle class="circle" cx="26" cy="26" r="24" />
+                        <polyline class="check" points="16,27 23,34 36,19" />
+                    </svg>
+                </div>
+
+                <h1 class="headline">Thank You!</h1>
+                <p class="subheadline">
+                    Your submission has been received and is being processed by <strong>Voicez AI</strong>.
+                </p>
+
+                <div class="divider"></div>
+
+                <div class="info-box">
+                    <div class="info-icon">⏱️</div>
+                    <div class="info-text">
+                        <div class="info-label">Expected Response Time</div>
+                        <div class="info-value">
+                            Within <span class="highlight">72 Working Hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="secondary-message">
+                    Based on the data you've provided, our team will carefully review your information
+                    and reach out to you shortly. You will be contacted via the communication channel
+                    you specified.
+                </p>
+
+                <!-- Zeerk Premium Audio Services (Multiple Clickable Cards) -->
+                <div class="zeerk-section">
+                    <div class="section-title">Premium AI Audio Services</div>
+                    <div class="section-subtitle">Explore our top‑tier solutions – all available on Zeerk</div>
+                    <div class="zeerk-cards-grid">
+                        <a href="https://zeerk.com/job/audio-music/premium-ai-audio-services-of-all-types/#slide1" target="_blank" rel="noopener noreferrer" class="zeerk-card-link">
+                            <div class="zeerk-card">
+                                <div class="card-icon">🎙️</div>
+                                <div class="card-title">AI Voice Over</div>
+                                <div class="card-desc">Professional AI voiceovers for commercials, videos & more.</div>
+                                <span class="zeerk-badge">Available on Zeerk</span>
+                            </div>
+                        </a>
+                        <a href="https://zeerk.com/job/audio-music/premium-ai-audio-services-of-all-types/#slide1" target="_blank" rel="noopener noreferrer" class="zeerk-card-link">
+                            <div class="zeerk-card">
+                                <div class="card-icon">🎧</div>
+                                <div class="card-title">Audio Mixing & Mastering</div>
+                                <div class="card-desc">Broadcast‑ready sound with expert mixing and mastering.</div>
+                                <span class="zeerk-badge">Available on Zeerk</span>
+                            </div>
+                        </a>
+                        <a href="https://zeerk.com/job/audio-music/premium-ai-audio-services-of-all-types/#slide1" target="_blank" rel="noopener noreferrer" class="zeerk-card-link">
+                            <div class="zeerk-card">
+                                <div class="card-icon">🤖</div>
+                                <div class="card-title">Custom Voice Cloning</div>
+                                <div class="card-desc">Create a unique synthetic voice for your brand identity.</div>
+                                <span class="zeerk-badge">Available on Zeerk</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="brand-tag">
+                    <span class="brand-dot"></span>
+                    Powered by Properly AI
+                </div>
+
+                <p class="footer-note">
+                    If you have any urgent inquiries, reach us out on Zeerk.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (window.matchMedia("(pointer: fine)").matches) {
+            const card = document.querySelector('.thankyou-card');
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -3;
+                const rotateY = ((x - centerX) / centerX) * 3;
+                card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                card.style.transition = 'transform 0.15s ease-out';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+                card.style.transition = 'transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1)';
+            });
+        }
+
+        console.log('%c🚀 Voicez AI %c— Submission Confirmed',
+            'font-weight:800; font-size:16px; color:#8b7cf0;',
+            'color:#b0b0c0;');
+        console.log('%c⏳ You will be contacted within 72 working hours.',
+            'color:#00d4aa; font-weight:500;');
+    </script>
+</body>
+</html>
